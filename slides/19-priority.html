@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>P19 · 优先级排序</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+body { background: var(--bg-paper); }
+.wrap { padding: 60px 80px; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; }
+.label { font-size: 14px; color: var(--ink-light); margin-bottom: 8px; }
+.title { font-family: var(--font-display); font-size: 36px; font-weight: 700; margin-bottom: 20px; }
+.content { display: flex; gap: 40px; flex: 1; }
+.left { width: 380px; flex-shrink: 0; }
+.right { flex: 1; }
+.why-title { font-size: 18px; font-weight: 700; margin-bottom: 16px; color: var(--ink); }
+.why-item { margin-bottom: 14px; }
+.who { font-weight: 600; color: var(--accent); font-size: 15px; margin-bottom: 2px; }
+.why-text { font-size: 14px; color: var(--ink-muted); line-height: 1.5; }
+.pri-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.pri-table th { text-align: left; padding: 10px 10px; border-bottom: 2px solid var(--border); font-weight: 600; color: var(--ink-muted); font-size: 13px; }
+.pri-table td { padding: 12px 10px; border-bottom: 1px solid var(--border); }
+.pri-table td:first-child { font-weight: 600; }
+.star { color: var(--accent); }
+.badge { display: inline-block; padding: 2px 10px; border-radius: 4px; font-size: 13px; font-weight: 700; }
+.badge-p0 { background: rgba(181,74,63,0.12); color: var(--model-risk); }
+.badge-p1 { background: rgba(196,122,46,0.12); color: var(--model-service); }
+.badge-p2 { background: rgba(91,127,165,0.12); color: var(--model-eval); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="label">19 / 24</div>
+  <div class="title">切入角色与优先级排序</div>
+  <div class="content">
+    <div class="left">
+      <div class="why-title">切入角色：社区工作者</div>
+      <div class="why-item">
+        <div class="who">俞军（用户价值公式）</div>
+        <div class="why-text">旧体验极差（填表1-2小时/天），新体验增量巨大，替换成本为负</div>
+      </div>
+      <div class="why-item">
+        <div class="who">梁宁（需求心理学）</div>
+        <div class="why-text">社区工作者是所有角色的"头羊"——服务好他，其他角色自然接入</div>
+      </div>
+      <div class="why-item">
+        <div class="who">张小龙（产品极简）</div>
+        <div class="why-text">使用频率最高（每天），最容易验证产品价值，形成使用习惯</div>
+      </div>
+    </div>
+    <div class="right">
+      <table class="pri-table">
+        <thead>
+          <tr><th>场景</th><th>痛点</th><th>领导可感知</th><th>技术可行</th><th>传播性</th><th>优先级</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>民意诉求语音采集</td><td class="star">&#9733;&#9733;&#9733;&#9733;&#9733;</td><td class="star">&#9733;&#9733;&#9733;&#9733;&#9733;</td><td class="star">&#9733;&#9733;&#9733;&#9733;</td><td class="star">&#9733;&#9733;&#9733;&#9733;</td><td><span class="badge badge-p0">P0</span></td></tr>
+          <tr><td>日常走访与数据沉淀</td><td class="star">&#9733;&#9733;&#9733;&#9733;&#9733;</td><td class="star">&#9733;&#9733;&#9733;</td><td class="star">&#9733;&#9733;&#9733;&#9733;&#9733;</td><td class="star">&#9733;&#9733;&#9733;</td><td><span class="badge badge-p0">P0</span></td></tr>
+          <tr><td>志愿者活动组织</td><td class="star">&#9733;&#9733;&#9733;</td><td class="star">&#9733;&#9733;&#9733;&#9733;</td><td class="star">&#9733;&#9733;&#9733;&#9733;</td><td class="star">&#9733;&#9733;&#9733;&#9733;&#9733;</td><td><span class="badge badge-p1">P1</span></td></tr>
+          <tr><td>社治资金项目管理</td><td class="star">&#9733;&#9733;&#9733;</td><td class="star">&#9733;&#9733;&#9733;&#9733;&#9733;</td><td class="star">&#9733;&#9733;&#9733;</td><td class="star">&#9733;&#9733;</td><td><span class="badge badge-p1">P1</span></td></tr>
+          <tr><td>新就业群体驿站</td><td class="star">&#9733;&#9733;</td><td class="star">&#9733;&#9733;&#9733;&#9733;</td><td class="star">&#9733;&#9733;&#9733;</td><td class="star">&#9733;&#9733;</td><td><span class="badge badge-p2">P2</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</body>
+</html>

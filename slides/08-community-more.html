@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>P08 · 更多场景</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+body { background: var(--bg-paper); }
+.wrap { padding: 56px 80px 40px; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; }
+.num { font-size: 14px; color: var(--ink-light); margin-bottom: 4px; }
+.title { font-family: var(--font-display); font-size: 32px; font-weight: 700; margin-bottom: 20px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; flex: 1; }
+.scene { background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 20px; display: flex; flex-direction: column; }
+.scene-title { font-size: 18px; font-weight: 700; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+.scene-flow { font-size: 14px; color: var(--ink); margin-bottom: 10px; line-height: 1.5; }
+.scene-flow span { color: var(--accent); font-weight: 600; }
+.scene-hl { background: rgba(196,122,46,0.06); border-radius: 4px; padding: 8px 12px; margin-top: auto; }
+.hl-label { font-size: 11px; color: var(--accent); font-weight: 700; margin-bottom: 2px; }
+.hl-text { font-size: 13px; color: var(--ink-muted); line-height: 1.4; }
+.scene-models { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="num">08 / 24</div>
+  <div class="title">社区工作者 · 更多场景</div>
+  <div class="grid">
+    <div class="scene">
+      <div class="scene-title">社治保障资金项目管理</div>
+      <div class="scene-flow"><span>申报</span> AI辅助生成申报书初稿 → <span>过程记录</span> 拍照+语音 → <span>监督</span> 资金异常检测 → <span>验收</span> 自动比对</div>
+      <div class="scene-hl"><div class="hl-label">AI 新能力</div><div class="hl-text">资金异常检测 + 进度自动比对</div></div>
+      <div class="scene-models"><span class="model-tag service">精准服务</span><span class="model-tag risk">风险预测</span><span class="model-tag eval">绩效评估</span></div>
+    </div>
+    <div class="scene">
+      <div class="scene-title">志愿者活动组织</div>
+      <div class="scene-flow"><span>发布</span> 说一句话描述需求 → <span>匹配</span> 三维匹配志愿者 → <span>签到</span> 扫码 → <span>评价</span> 自动累计</div>
+      <div class="scene-hl"><div class="hl-label">AI 新能力</div><div class="hl-text">三维匹配（技能-时间-距离）+ 画像动态更新</div></div>
+      <div class="scene-models"><span class="model-tag match">供需匹配</span><span class="model-tag service">精准服务</span><span class="model-tag eval">绩效评估</span></div>
+    </div>
+    <div class="scene">
+      <div class="scene-title">新就业群体驿站服务</div>
+      <div class="scene-flow"><span>登记</span> 驿站扫码 → <span>服务匹配</span> 推送相关服务 → <span>诉求</span> 一句话描述 → <span>情感分析</span></div>
+      <div class="scene-hl"><div class="hl-label">AI 新能力</div><div class="hl-text">扫码即用 + 群体情感趋势分析</div></div>
+      <div class="scene-models"><span class="model-tag match">供需匹配</span><span class="model-tag service">精准服务</span><span class="model-tag risk">风险预测</span></div>
+    </div>
+    <div class="scene">
+      <div class="scene-title">日常走访与数据上报</div>
+      <div class="scene-flow"><span>走访</span> 语音+拍照 → <span>信息更新</span> AI识别变化 → <span>上报</span> 自动归入台账 → <span>日志</span> 全天操作自动汇总</div>
+      <div class="scene-hl"><div class="hl-label">AI 新能力</div><div class="hl-text">语音生成走访记录 + 工作日志自动生成</div></div>
+      <div class="scene-models"><span class="model-tag service">精准服务</span><span class="model-tag eval">绩效评估</span></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

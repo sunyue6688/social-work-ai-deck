@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>P14 · 街道·市级</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+body { background: var(--bg-paper); }
+.wrap { padding: 50px 80px 40px; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; }
+.num { font-size: 14px; color: var(--ink-light); margin-bottom: 4px; }
+.title { font-family: var(--font-display); font-size: 34px; font-weight: 700; margin-bottom: 18px; }
+.sections { display: flex; flex-direction: column; gap: 16px; flex: 1; }
+.sec { background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 18px 22px; }
+.sec-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.sec-title { font-size: 20px; font-weight: 700; }
+.sec-form { font-size: 14px; color: var(--accent); font-weight: 500; }
+.sec-grid { display: flex; gap: 16px; }
+.sec-item { flex: 1; }
+.sec-item-label { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+.sec-item-desc { font-size: 13px; color: var(--ink-muted); line-height: 1.4; }
+.sec-models { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 10px; }
+.new-row { display: flex; gap: 14px; margin-top: auto; }
+.new { flex: 1; padding: 8px 14px; border-radius: 6px; background: rgba(196,122,46,0.05); }
+.new strong { font-size: 14px; display: block; margin-bottom: 2px; }
+.new span { font-size: 13px; color: var(--ink-muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="num">14 / 24</div>
+  <div class="title">街道/区级 · 市级领导</div>
+  <div class="sections">
+    <div class="sec">
+      <div class="sec-header"><div class="sec-title">街道/区级工作人员</div><div class="sec-form">PC 端管理台 + 手机审批</div></div>
+      <div class="sec-grid">
+        <div class="sec-item"><div class="sec-item-label">智能待办排序</div><div class="sec-item-desc">按紧急度、风险等级、超时时间智能排序</div></div>
+        <div class="sec-item"><div class="sec-item-label">AI 辅助审核</div><div class="sec-item-desc">自动检查材料完整性、合规性，标注疑点</div></div>
+        <div class="sec-item"><div class="sec-item-label">自动报表</div><div class="sec-item-desc">一键汇总辖区数据，生成区县/街道级报表</div></div>
+        <div class="sec-item"><div class="sec-item-label">督导预警</div><div class="sec-item-desc">识别执行偏差大的社区/项目，提前预警</div></div>
+      </div>
+      <div class="sec-models"><span class="model-tag risk">风险预测</span><span class="model-tag service">精准服务</span><span class="model-tag eval">绩效评估</span></div>
+    </div>
+    <div class="sec">
+      <div class="sec-header"><div class="sec-title">市级社会工作部（决策者）</div><div class="sec-form">PC 指挥中心 + 手机指挥屏</div></div>
+      <div class="sec-grid">
+        <div class="sec-item"><div class="sec-item-label">民情热力图</div><div class="sec-item-desc">实时展示各区县/社区民情密度、诉求类型分布</div></div>
+        <div class="sec-item"><div class="sec-item-label">舆情监测</div><div class="sec-item-desc">7x24 小时监测，红橙黄三级预警</div></div>
+        <div class="sec-item"><div class="sec-item-label">资源调度</div><div class="sec-item-desc">识别资源薄弱区域，建议调配方案</div></div>
+        <div class="sec-item"><div class="sec-item-label">审批决策</div><div class="sec-item-desc">AI 自动提炼申报材料核心信息，辅助决策</div></div>
+      </div>
+      <div class="sec-models"><span class="model-tag risk">风险预测</span><span class="model-tag match">供需匹配</span><span class="model-tag service">精准服务</span><span class="model-tag eval">绩效评估</span></div>
+    </div>
+  </div>
+  <div class="new-row">
+    <div class="new"><strong>预测性看板</strong><span>不只看已发生的数据，AI 还预判即将发生的风险</span></div>
+    <div class="new"><strong>舆情自动分级</strong><span>AI 红橙黄三级自动预警，无需人工判断</span></div>
+    <div class="new"><strong>薄弱区域识别</strong><span>AI 标注资源薄弱区域，建议调配方案</span></div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>P10 · 持证社工场景</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+body { background: var(--bg-paper); }
+.wrap { padding: 60px 80px; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; }
+.num { font-size: 14px; color: var(--ink-light); margin-bottom: 4px; }
+.title { font-family: var(--font-display); font-size: 34px; font-weight: 700; margin-bottom: 20px; }
+.cols { display: flex; gap: 24px; flex: 1; }
+.col { flex: 1; background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 22px; display: flex; flex-direction: column; }
+.col-title { font-size: 20px; font-weight: 700; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+.flow-step { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+.step-label { font-size: 13px; font-weight: 700; color: var(--accent); flex-shrink: 0; min-width: 70px; }
+.step-text { font-size: 14px; color: var(--ink); line-height: 1.4; }
+.model-row { display: flex; flex-wrap: wrap; gap: 4px; margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border); }
+.bottom-note { margin-top: 14px; text-align: center; font-size: 15px; color: var(--ink-muted); }
+.bottom-note strong { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="num">10 / 24</div>
+  <div class="title">持证专业社工 · 两个核心场景</div>
+  <div class="cols">
+    <div class="col">
+      <div class="col-title">专业服务全流程</div>
+      <div class="flow-step"><span class="step-label">需求对接</span><span class="step-text">AI 根据专业方向、服务经验匹配最佳个案</span></div>
+      <div class="flow-step"><span class="step-label">服务计划</span><span class="step-text">AI 辅助生成服务计划初稿，推荐干预方案</span></div>
+      <div class="flow-step"><span class="step-label">过程记录</span><span class="step-text">语音记录 → 自动生成标准化服务记录</span></div>
+      <div class="flow-step"><span class="step-label">档案管理</span><span class="step-text">自动更新服务对象档案，关联服务记录</span></div>
+      <div class="flow-step"><span class="step-label">时长认定</span><span class="step-text">自动累计服务时长，关联评级体系</span></div>
+      <div class="flow-step"><span class="step-label">结案评估</span><span class="step-text">自动汇总服务成果，生成结案报告草稿</span></div>
+      <div class="model-row"><span class="model-tag match">供需匹配</span><span class="model-tag service">精准服务</span><span class="model-tag eval">绩效评估</span></div>
+    </div>
+    <div class="col">
+      <div class="col-title">继续教育与职业发展</div>
+      <div class="flow-step"><span class="step-label">学习推荐</span><span class="step-text">根据专业方向和能力短板推荐课程</span></div>
+      <div class="flow-step"><span class="step-label">学时记录</span><span class="step-text">完成课程后自动记录学时，关联再登记审核</span></div>
+      <div class="flow-step"><span class="step-label">能力画像</span><span class="step-text">基于服务记录+学习数据动态更新能力雷达图</span></div>
+      <div class="flow-step"><span class="step-label">评级建议</span><span class="step-text">根据服务量、专业能力、学时完成度自动评级参考</span></div>
+      <div style="flex:1"></div>
+      <div class="model-row"><span class="model-tag match">供需匹配</span><span class="model-tag eval">绩效评估</span></div>
+    </div>
+  </div>
+  <div class="bottom-note">能力画像 = <strong>服务记录</strong> + <strong>学习数据</strong> → 动态更新，越用越精准</div>
+</div>
+</body>
+</html>

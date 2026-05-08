@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>P13 · 社会组织·普通居民</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+body { background: var(--bg-paper); }
+.wrap { padding: 60px 80px; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; }
+.num { font-size: 14px; color: var(--ink-light); margin-bottom: 4px; }
+.title { font-family: var(--font-display); font-size: 34px; font-weight: 700; margin-bottom: 20px; }
+.cols { display: flex; gap: 24px; flex: 1; }
+.col { flex: 1; background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 22px; display: flex; flex-direction: column; }
+.col-title { font-size: 20px; font-weight: 700; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+.col-form { font-size: 14px; color: var(--accent); margin-bottom: 12px; font-weight: 500; }
+.item { margin-bottom: 10px; }
+.item-label { font-size: 14px; font-weight: 600; color: var(--ink); }
+.item-desc { font-size: 13px; color: var(--ink-muted); line-height: 1.4; }
+.model-row { display: flex; flex-wrap: wrap; gap: 4px; margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="num">13 / 24</div>
+  <div class="title">社会组织 · 普通居民</div>
+  <div class="cols">
+    <div class="col">
+      <div class="col-title">社会组织 / 行业协会商会</div>
+      <div class="col-form">PC 端管理后台</div>
+      <div class="item"><div class="item-label">备案管理</div><div class="item-desc">AI 辅助检查材料完整性，提示缺失项</div></div>
+      <div class="item"><div class="item-label">供需对接</div><div class="item-desc">发布服务资源，自动匹配社区治理需求，推荐对接机会</div></div>
+      <div class="item"><div class="item-label">诉求提交</div><div class="item-desc">自动分类、关联政策、推荐处置路径</div></div>
+      <div class="item"><div class="item-label">健康评估</div><div class="item-desc">多维度评估组织健康度（活动、财务、理事变动）</div></div>
+      <div class="item"><div class="item-label">党建学习</div><div class="item-desc">推荐个性化党建学习内容</div></div>
+      <div class="model-row"><span class="model-tag match">供需匹配</span><span class="model-tag service">精准服务</span><span class="model-tag risk">风险预测</span></div>
+    </div>
+    <div class="col">
+      <div class="col-title">普通居民</div>
+      <div class="col-form">微信小程序 / H5，极轻量</div>
+      <div class="item"><div class="item-label">提建议</div><div class="item-desc">一句话描述建议 → AI 辅助结构化，自动分类</div></div>
+      <div class="item"><div class="item-label">查进度</div><div class="item-desc">查看自己提交的建议/诉求处置进度，预估完成时间</div></div>
+      <div class="item"><div class="item-label">项目监督</div><div class="item-desc">可视化社区保障资金项目进度和资金使用情况</div></div>
+      <div class="item"><div class="item-label">满意度评价</div><div class="item-desc">评分或一句话评价 → AI 分析满意度趋势，识别共性问题</div></div>
+      <div style="flex:1"></div>
+      <div class="model-row"><span class="model-tag service">精准服务</span><span class="model-tag eval">绩效评估</span><span class="model-tag risk">风险预测</span></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

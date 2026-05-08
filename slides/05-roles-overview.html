@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>P05 · 八大角色</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+body { background: var(--bg-paper); }
+.wrap { padding: 60px 80px; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; }
+.num { font-size: 14px; color: var(--ink-light); margin-bottom: 6px; }
+.title { font-family: var(--font-display); font-size: 36px; font-weight: 700; margin-bottom: 24px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 16px; flex: 1; }
+.role { background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 20px; display: flex; flex-direction: column; }
+.role-name { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+.role-count { font-size: 14px; color: var(--ink-light); margin-bottom: 8px; }
+.role-form { font-size: 14px; color: var(--accent); font-weight: 500; margin-top: auto; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="num">05 / 24</div>
+  <div class="title">八大角色</div>
+  <div class="grid">
+    <div class="role"><div class="role-name">社区工作者</div><div class="role-count">全市 3 万名</div><div class="role-form">微信小程序工作台</div></div>
+    <div class="role"><div class="role-name">持证专业社工</div><div class="role-count">全市 5.5 万名</div><div class="role-form">小程序社工专区</div></div>
+    <div class="role"><div class="role-name">志愿者</div><div class="role-count">注册志愿者</div><div class="role-form">微信服务号推送</div></div>
+    <div class="role"><div class="role-name">新就业群体</div><div class="role-count">全市约 90 万人</div><div class="role-form">扫码 H5 / 小程序</div></div>
+    <div class="role"><div class="role-name">社会组织/商会</div><div class="role-count">备案机构</div><div class="role-form">PC 端管理后台</div></div>
+    <div class="role"><div class="role-name">普通居民</div><div class="role-count">社区居民</div><div class="role-form">微信小程序 / H5</div></div>
+    <div class="role"><div class="role-name">街道/区级</div><div class="role-count">初审复核</div><div class="role-form">PC 端 + 手机审批</div></div>
+    <div class="role"><div class="role-name">市级领导</div><div class="role-count">决策统筹</div><div class="role-form">指挥中心 + 指挥屏</div></div>
+  </div>
+</div>
+</body>
+</html>

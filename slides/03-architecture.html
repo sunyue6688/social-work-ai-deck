@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>P03 · 全景架构</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+body { background: #131B25; color: var(--white); }
+.wrap { padding: 52px 80px 44px; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; }
+.header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 28px; }
+.num { font-size: 14px; color: rgba(255,255,255,0.35); letter-spacing: 0.08em; }
+.title { font-family: var(--font-display); font-size: 34px; font-weight: 700; color: var(--white); }
+
+.arch { flex: 1; display: flex; flex-direction: column; gap: 0; position: relative; }
+
+/* Layer shared */
+.layer { position: relative; border-radius: 10px; }
+
+/* Layer 3 - top: new experiences */
+.layer3 { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); padding: 20px 28px 16px; }
+.layer3-label { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.45); letter-spacing: 0.08em; margin-bottom: 14px; }
+.experiences { display: flex; gap: 14px; }
+.exp { flex: 1; text-align: center; padding: 14px 10px; border-radius: 8px; background: rgba(255,255,255,0.04); }
+.exp-icon { font-size: 28px; margin-bottom: 8px; }
+.exp-name { font-size: 17px; font-weight: 700; color: var(--white); margin-bottom: 4px; }
+.exp-desc { font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.4; }
+.roles-strip { display: flex; gap: 6px; margin-top: 12px; justify-content: center; }
+.role { font-size: 12px; padding: 3px 12px; border-radius: 3px; background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.5); border: 1px solid rgba(255,255,255,0.08); }
+
+/* Arrows */
+.arrows { display: flex; justify-content: center; padding: 10px 0; position: relative; }
+.arrows-line { width: 2px; height: 20px; background: rgba(255,255,255,0.12); position: relative; }
+.arrows-line::after { content: ''; position: absolute; bottom: -4px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 6px solid rgba(255,255,255,0.12); }
+.arrow-label { position: absolute; left: 52%; top: 50%; transform: translateY(-50%); font-size: 12px; color: rgba(255,255,255,0.25); white-space: nowrap; }
+
+/* Layer 2 - HERO: AI models */
+.layer2 { background: var(--bg-dark); border: 1px solid rgba(255,255,255,0.1); padding: 22px 28px 18px; }
+.layer2-label { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.45); letter-spacing: 0.08em; margin-bottom: 14px; }
+.layer2-label span { color: var(--accent); }
+.models { display: flex; gap: 14px; }
+.model { flex: 1; border-radius: 8px; padding: 18px 16px; position: relative; overflow: hidden; }
+.model::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+.model-match { background: rgba(46,139,109,0.12); border: 1px solid rgba(46,139,109,0.2); }
+.model-match::before { background: var(--model-match); }
+.model-service { background: rgba(196,122,46,0.12); border: 1px solid rgba(196,122,46,0.2); }
+.model-service::before { background: var(--model-service); }
+.model-eval { background: rgba(91,127,165,0.12); border: 1px solid rgba(91,127,165,0.2); }
+.model-eval::before { background: var(--model-eval); }
+.model-risk { background: rgba(181,74,63,0.12); border: 1px solid rgba(181,74,63,0.2); }
+.model-risk::before { background: var(--model-risk); }
+.model-name { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+.model-name.mc1 { color: #5DC4A8; }
+.model-name.mc2 { color: #E8B06E; }
+.model-name.mc3 { color: #8DB4D8; }
+.model-name.mc4 { color: #D88A82; }
+.model-change { display: flex; flex-direction: column; gap: 4px; }
+.model-old { font-size: 13px; color: rgba(255,255,255,0.35); text-decoration: line-through; }
+.model-new { font-size: 14px; color: rgba(255,255,255,0.8); font-weight: 500; }
+
+/* Layer 1 - bottom: existing systems */
+.layer1 { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); padding: 16px 28px; border-radius: 10px; }
+.layer1-label { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.35); letter-spacing: 0.08em; margin-bottom: 6px; }
+.layer1-desc { font-size: 15px; color: rgba(255,255,255,0.25); }
+.layer1-tag { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 3px; background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.3); margin: 0 2px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <div class="title">全景架构</div>
+    <div class="num">03 / 24</div>
+  </div>
+
+  <div class="arch">
+    <!-- Layer 3: New experiences -->
+    <div class="layer layer3">
+      <div class="layer3-label">第三层 · AI 催生的新应用体验</div>
+      <div class="experiences">
+        <div class="exp">
+          <div class="exp-name">语音即操作</div>
+          <div class="exp-desc">说一句话 → AI 帮你做完</div>
+        </div>
+        <div class="exp">
+          <div class="exp-name">千人千面</div>
+          <div class="exp-desc">主动推送而非被动搜索</div>
+        </div>
+        <div class="exp">
+          <div class="exp-name">预测性看板</div>
+          <div class="exp-desc">不只展示已有数据<br>还预判未来</div>
+        </div>
+        <div class="exp">
+          <div class="exp-name">自运转生态</div>
+          <div class="exp-desc">匹配→服务→评估<br>完整闭环</div>
+        </div>
+      </div>
+      <div class="roles-strip">
+        <span class="role">社区工作者</span><span class="role">持证社工</span><span class="role">志愿者</span><span class="role">新就业群体</span><span class="role">社会组织</span><span class="role">普通居民</span><span class="role">街道/区级</span><span class="role">市级领导</span>
+      </div>
+    </div>
+
+    <!-- Arrow down -->
+    <div class="arrows">
+      <div class="arrows-line"></div>
+      <div class="arrow-label">调用</div>
+    </div>
+
+    <!-- Layer 2: AI models (HERO) -->
+    <div class="layer layer2">
+      <div class="layer2-label">第二层 · 四大 AI 模型（<span>本研究新增</span>）</div>
+      <div class="models">
+        <div class="model model-match">
+          <div class="model-name mc1">供需匹配</div>
+          <div class="model-change">
+            <div class="model-old">人工分派</div>
+            <div class="model-new">多维度最优匹配</div>
+          </div>
+        </div>
+        <div class="model model-service">
+          <div class="model-name mc2">精准服务</div>
+          <div class="model-change">
+            <div class="model-old">统一模板</div>
+            <div class="model-new">千人千面主动服务</div>
+          </div>
+        </div>
+        <div class="model model-eval">
+          <div class="model-name mc3">绩效评估</div>
+          <div class="model-change">
+            <div class="model-old">年底打分</div>
+            <div class="model-new">实时自动量化</div>
+          </div>
+        </div>
+        <div class="model model-risk">
+          <div class="model-name mc4">风险预测</div>
+          <div class="model-change">
+            <div class="model-old">事后处置</div>
+            <div class="model-new">事前预警干预</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Arrow down -->
+    <div class="arrows">
+      <div class="arrows-line"></div>
+      <div class="arrow-label">读取 / 回写</div>
+    </div>
+
+    <!-- Layer 1: Existing systems -->
+    <div class="layer layer1">
+      <div class="layer1-label">第一层 · 已有业务系统底座（已建 / 在建）</div>
+      <div class="layer1-desc">
+        <span class="layer1-tag">19 个业务子系统</span>
+        <span class="layer1-tag">17 个专题数据湖</span>
+        <span class="layer1-tag">流程引擎</span>
+        <span class="layer1-tag">审批系统</span>
+        <span class="layer1-tag">权限体系</span>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

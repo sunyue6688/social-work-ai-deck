@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>P21 · P1 第二阶段</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+body { background: var(--bg-paper); }
+.wrap { padding: 60px 80px; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; }
+.label { font-size: 14px; color: var(--ink-light); margin-bottom: 6px; }
+.title { font-family: var(--font-display); font-size: 34px; font-weight: 700; margin-bottom: 4px; }
+.subtitle { font-size: 18px; color: var(--ink-muted); margin-bottom: 24px; }
+.cols { display: flex; gap: 28px; flex: 1; }
+.col { flex: 1; background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 24px; display: flex; flex-direction: column; }
+.col-title { font-size: 20px; font-weight: 700; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.flow { margin-bottom: 16px; }
+.flow-step { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+.step-label { font-size: 13px; font-weight: 700; color: var(--accent); flex-shrink: 0; min-width: 60px; }
+.step-text { font-size: 14px; color: var(--ink); line-height: 1.4; }
+.highlight { background: rgba(196,122,46,0.06); border-radius: 6px; padding: 10px 14px; margin-top: auto; }
+.hl-label { font-size: 12px; color: var(--accent); font-weight: 600; margin-bottom: 4px; }
+.hl-text { font-size: 14px; color: var(--ink-muted); line-height: 1.4; }
+.model-row { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="label">21 / 24</div>
+  <div class="title">P1 · 第二阶段：帮社区工作者提效</div>
+  <div class="subtitle">前提：第一阶段已验证社区工作者愿意用、数据在持续沉淀</div>
+  <div class="cols">
+    <div class="col">
+      <div class="col-title">志愿者活动组织</div>
+      <div class="flow">
+        <div class="flow-step"><span class="step-label">发布</span><span class="step-text">说一句话「周末需要5名会手语的志愿者」</span></div>
+        <div class="flow-step"><span class="step-label">匹配</span><span class="step-text">按「技能-时间-距离」三维匹配志愿者，推送通知</span></div>
+        <div class="flow-step"><span class="step-label">记录</span><span class="step-text">活动后自动记录时长、更新画像</span></div>
+      </div>
+      <div class="highlight">
+        <div class="hl-label">传播机制</div>
+        <div class="hl-text">志愿者用了觉得方便，会告诉其他志愿者，自然扩散</div>
+      </div>
+      <div class="model-row">
+        <span class="model-tag match">供需匹配</span><span class="model-tag service">精准服务</span><span class="model-tag eval">绩效评估</span>
+      </div>
+    </div>
+    <div class="col">
+      <div class="col-title">社治保障资金项目管理</div>
+      <div class="flow">
+        <div class="flow-step"><span class="step-label">记录</span><span class="step-text">拍照 + 语音描述施工进度</span></div>
+        <div class="flow-step"><span class="step-label">AI</span><span class="step-text">自动生成过程记录、关联项目档案、进度偏差预警</span></div>
+        <div class="flow-step"><span class="step-label">验收</span><span class="step-text">AI 自动比对申报内容与实际成果</span></div>
+      </div>
+      <div class="highlight">
+        <div class="hl-label">价值点</div>
+        <div class="hl-text">领导最关心的「资金监管」有了实时数据支撑</div>
+      </div>
+      <div class="model-row">
+        <span class="model-tag service">精准服务</span><span class="model-tag risk">风险预测</span><span class="model-tag eval">绩效评估</span>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

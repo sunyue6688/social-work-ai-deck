@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>P11 · 志愿者</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+body { background: var(--bg-paper); }
+.wrap { padding: 60px 80px; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; }
+.num { font-size: 14px; color: var(--ink-light); margin-bottom: 4px; }
+.title { font-family: var(--font-display); font-size: 34px; font-weight: 700; margin-bottom: 4px; }
+.subtitle { font-size: 18px; color: var(--ink-muted); margin-bottom: 20px; }
+.flow { display: flex; gap: 4px; align-items: stretch; margin-bottom: 18px; }
+.step { flex: 1; background: var(--white); border: 1px solid var(--border); border-radius: 6px; padding: 12px 8px; text-align: center; }
+.step-name { font-size: 13px; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+.step-user { font-size: 12px; color: var(--ink); margin-bottom: 3px; }
+.step-ai { font-size: 11px; color: var(--ink-muted); line-height: 1.3; }
+.arrow { display: flex; align-items: center; font-size: 16px; color: var(--border); flex-shrink: 0; }
+.experience { background: var(--bg-dark); border-radius: 8px; padding: 16px 24px; margin-bottom: 16px; text-align: center; }
+.exp-text { font-size: 18px; color: var(--white); }
+.exp-text strong { color: var(--accent); }
+.new-row { display: flex; gap: 14px; }
+.new { flex: 1; background: var(--white); border: 1px solid var(--border); border-radius: 6px; padding: 14px 16px; }
+.new-title { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+.new-desc { font-size: 13px; color: var(--ink-muted); line-height: 1.4; }
+.model-row { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="num">11 / 24</div>
+  <div class="title">志愿者 · 服务全流程</div>
+  <div class="subtitle">微信服务号推送 + 小程序轻界面</div>
+  <div class="flow">
+    <div class="step"><div class="step-name">活动推荐</div><div class="step-user">—</div><div class="step-ai">三维画像推送匹配活动</div></div>
+    <div class="arrow">&#8594;</div>
+    <div class="step"><div class="step-name">报名</div><div class="step-user">一键报名</div><div class="step-ai">—</div></div>
+    <div class="arrow">&#8594;</div>
+    <div class="step"><div class="step-name">导航</div><div class="step-user">点击地址</div><div class="step-ai">自动跳转导航</div></div>
+    <div class="arrow">&#8594;</div>
+    <div class="step"><div class="step-name">签到</div><div class="step-user">扫码/定位</div><div class="step-ai">自动记录签到</div></div>
+    <div class="arrow">&#8594;</div>
+    <div class="step"><div class="step-name">服务记录</div><div class="step-user">—</div><div class="step-ai">自动累计时长</div></div>
+    <div class="arrow">&#8594;</div>
+    <div class="step"><div class="step-name">积分激励</div><div class="step-user">—</div><div class="step-ai">推荐可兑换权益</div></div>
+    <div class="arrow">&#8594;</div>
+    <div class="step"><div class="step-name">成长建议</div><div class="step-user">—</div><div class="step-ai">推荐培训方向</div></div>
+  </div>
+  <div class="experience">
+    <div class="exp-text">收到推送 → 一键报名 → 到现场扫码签到 → 自动记录时长和积分。<strong>全程不超过 3 次点击</strong></div>
+  </div>
+  <div class="new-row">
+    <div class="new"><div class="new-title">个性化活动推荐</div><div class="new-desc">AI 根据「技能-时间-空间」三维画像主动推送匹配活动</div><div class="model-row"><span class="model-tag match">供需匹配</span></div></div>
+    <div class="new"><div class="new-title">积分权益智能匹配</div><div class="new-desc">AI 推荐最匹配的权益，不再不知道积分能换什么</div><div class="model-row"><span class="model-tag match">供需匹配</span><span class="model-tag eval">绩效评估</span></div></div>
+    <div class="new"><div class="new-title">成长路径推荐</div><div class="new-desc">AI 根据服务记录推荐培训方向和进阶路径</div><div class="model-row"><span class="model-tag match">供需匹配</span></div></div>
+  </div>
+</div>
+</body>
+</html>

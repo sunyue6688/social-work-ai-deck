@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>P23 · 风险应对</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+body { background: var(--bg-paper); }
+.wrap { padding: 70px 80px; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; }
+.label { font-size: 14px; color: var(--ink-light); margin-bottom: 8px; }
+.title { font-family: var(--font-display); font-size: 36px; font-weight: 700; margin-bottom: 28px; }
+.risks { flex: 1; display: flex; flex-direction: column; gap: 16px; }
+.risk-item { display: flex; gap: 24px; align-items: flex-start; background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 18px 24px; }
+.risk-num { font-family: var(--font-mono); font-size: 28px; color: var(--ink-light); font-weight: 700; flex-shrink: 0; min-width: 32px; }
+.risk-body { flex: 1; }
+.risk-name { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+.risk-solution { font-size: 15px; color: var(--ink-muted); line-height: 1.5; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="label">23 / 24</div>
+  <div class="title">关键风险与应对</div>
+  <div class="risks">
+    <div class="risk-item"><div class="risk-num">1</div><div class="risk-body"><div class="risk-name">AI 准确率不够，社区工作者不信任</div><div class="risk-solution">草稿模式+人工确认，不赌准确率。每次确认即标注，越用越准</div></div></div>
+    <div class="risk-item"><div class="risk-num">2</div><div class="risk-body"><div class="risk-name">社区工作者抵触「被监控」</div><div class="risk-solution">第一版不做绩效评估，只做减负工具。建立信任后再加管理功能</div></div></div>
+    <div class="risk-item"><div class="risk-num">3</div><div class="risk-body"><div class="risk-name">领导要的数据跟实际不匹配</div><div class="risk-solution">第一阶段就交付民情看板，让领导实时看到价值，建立信心</div></div></div>
+    <div class="risk-item"><div class="risk-num">4</div><div class="risk-body"><div class="risk-name">17 个专题库数据基础不完善</div><div class="risk-solution">先用社区工作者实时采集的数据做最小闭环，不依赖已有数据</div></div></div>
+    <div class="risk-item"><div class="risk-num">5</div><div class="risk-body"><div class="risk-name">志愿者不愿意用新系统</div><div class="risk-solution">不改变习惯，用服务号被动推送，不需要下载或注册</div></div></div>
+  </div>
+</div>
+</body>
+</html>

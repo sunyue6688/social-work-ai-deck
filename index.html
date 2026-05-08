@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>社会工作智能体协同系统 · AI模型应用层全景图</title>
+<script>
+  window.DECK_MANIFEST = [
+    { file: "slides/01-cover.html",             label: "封面" },
+    { file: "slides/02-question.html",          label: "核心问题" },
+    { file: "slides/03-architecture.html",      label: "全景架构" },
+    { file: "slides/04-models.html",            label: "四大AI模型" },
+    { file: "slides/05-roles-overview.html",    label: "八大角色" },
+    { file: "slides/06-divider-community.html", label: "社区工作者" },
+    { file: "slides/07-community-demand.html",  label: "民意诉求" },
+    { file: "slides/08-community-more.html",    label: "更多场景" },
+    { file: "slides/09-divider-social-worker.html", label: "持证社工" },
+    { file: "slides/10-social-worker.html",     label: "持证社工场景" },
+    { file: "slides/11-volunteer.html",         label: "志愿者" },
+    { file: "slides/12-gig-worker.html",        label: "新就业群体" },
+    { file: "slides/13-org-resident.html",      label: "社会组织·居民" },
+    { file: "slides/14-street-city.html",       label: "街道·市级" },
+    { file: "slides/15-divider-overview.html",  label: "全景总览" },
+    { file: "slides/16-matrix.html",            label: "模型×角色矩阵" },
+    { file: "slides/17-products.html",          label: "产品形态" },
+    { file: "slides/18-divider-strategy.html",  label: "落地策略" },
+    { file: "slides/19-priority.html",          label: "优先级排序" },
+    { file: "slides/20-phase1.html",            label: "P0 第一阶段" },
+    { file: "slides/21-phase2.html",            label: "P1 第二阶段" },
+    { file: "slides/22-phase3.html",            label: "P2 第三阶段" },
+    { file: "slides/23-risks.html",             label: "风险应对" },
+    { file: "slides/24-summary.html",           label: "总结" },
+  ];
+  window.DECK_WIDTH = 1920;
+  window.DECK_HEIGHT = 1080;
+</script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%;
+    background: #0a0a0a;
+    overflow: hidden;
+    font-family: -apple-system, "PingFang SC", sans-serif;
+  }
+  #stage {
+    position: fixed;
+    top: 50%; left: 50%;
+    transform-origin: top left;
+    will-change: transform;
+    background: #fff;
+    box-shadow: 0 10px 60px rgba(0,0,0,0.4);
+  }
+  iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+    background: #fff;
+  }
+  .counter {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(0,0,0,0.65);
+    color: #fff;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    font-variant-numeric: tabular-nums;
+    z-index: 100;
+    user-select: none;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+    cursor: pointer;
+  }
+  .counter:hover { opacity: 1; }
+  .counter .label { color: rgba(255,255,255,0.7); margin-left: 8px; }
+  .nav-zone {
+    position: fixed;
+    top: 0; bottom: 0;
+    width: 15%;
+    cursor: pointer;
+    z-index: 50;
+  }
+  .nav-zone.left  { left: 0; }
+  .nav-zone.right { right: 0; }
+  .nav-hint {
+    position: absolute;
+    top: 50%; transform: translateY(-50%);
+    width: 44px; height: 44px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.08);
+    color: rgba(255,255,255,0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .nav-zone.left  .nav-hint { left: 20px; }
+  .nav-zone.right .nav-hint { right: 20px; }
+  .nav-zone:hover .nav-hint { opacity: 1; }
+
+  /* Overview panel */
+  .overview-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.92);
+    z-index: 200;
+    display: none;
+    overflow-y: auto;
+    padding: 40px;
+  }
+  .overview-overlay.active { display: block; }
+  .overview-header {
+    text-align: center;
+    color: rgba(255,255,255,0.5);
+    font-size: 14px;
+    margin-bottom: 24px;
+    letter-spacing: 0.05em;
+  }
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    max-width: 1600px;
+    margin: 0 auto;
+  }
+  .overview-item {
+    cursor: pointer;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 2px solid rgba(255,255,255,0.1);
+    transition: border-color 0.15s, transform 0.15s;
+    background: #fff;
+  }
+  .overview-item:hover {
+    border-color: rgba(196,122,46,0.6);
+    transform: scale(1.03);
+  }
+  .overview-item.current {
+    border-color: var(--accent, #C47A2E);
+  }
+  .overview-thumb-wrap {
+    width: 100%;
+    aspect-ratio: 16/9;
+    overflow: hidden;
+    position: relative;
+  }
+  .overview-thumb {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1920px;
+    height: 1080px;
+    border: 0;
+    pointer-events: none;
+    transform-origin: top left;
+  }
+  .overview-label {
+    background: rgba(30,42,58,0.95);
+    color: #fff;
+    padding: 8px 12px;
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .overview-label .num {
+    font-variant-numeric: tabular-nums;
+    opacity: 0.5;
+    font-size: 12px;
+  }
+  .overview-close {
+    position: fixed;
+    top: 20px;
+    right: 24px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.7);
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 210;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s;
+  }
+  .overview-close:hover { background: rgba(255,255,255,0.2); }
+
+  @media print {
+    @page { size: 1920px 1080px; margin: 0; }
+    html, body { background: #fff; overflow: visible; height: auto; }
+    #stage { position: static; transform: none !important; box-shadow: none; }
+    .counter, .nav-zone, .overview-overlay { display: none !important; }
+    .print-stack { display: block; }
+    .print-stack iframe {
+      width: 1920px; height: 1080px;
+      page-break-after: always;
+      display: block;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div id="stage">
+  <iframe id="frame" src="about:blank"></iframe>
+</div>
+
+<div class="nav-zone left"  id="navL"><div class="nav-hint">&#8249;</div></div>
+<div class="nav-zone right" id="navR"><div class="nav-hint">&#8250;</div></div>
+<div class="counter" id="counter">1 / 1</div>
+<div class="print-stack" id="printStack" style="display:none;"></div>
+
+<div class="overview-overlay" id="overview">
+  <button class="overview-close" id="overviewClose">&#10005;</button>
+  <div class="overview-header">点击跳转 · 按 Esc 关闭</div>
+  <div class="overview-grid" id="overviewGrid"></div>
+</div>
+
+<script>
+(function () {
+  const W = window.DECK_WIDTH || 1920;
+  const H = window.DECK_HEIGHT || 1080;
+  const deck = window.DECK_MANIFEST || [];
+  const stage = document.getElementById('stage');
+  const frame = document.getElementById('frame');
+  const counter = document.getElementById('counter');
+  const printStack = document.getElementById('printStack');
+  const overview = document.getElementById('overview');
+  const overviewGrid = document.getElementById('overviewGrid');
+  const storageKey = 'deck-index-' + location.pathname;
+  let current = 0;
+  let overviewOpen = false;
+
+  stage.style.width  = W + 'px';
+  stage.style.height = H + 'px';
+
+  function fit() {
+    const s = Math.min(window.innerWidth / W, window.innerHeight / H);
+    const x = (window.innerWidth  - W * s) / 2;
+    const y = (window.innerHeight - H * s) / 2;
+    stage.style.transform = `translate(${x}px, ${y}px) scale(${s})`;
+    stage.style.top = '0';
+    stage.style.left = '0';
+  }
+
+  function show(idx) {
+    if (idx < 0 || idx >= deck.length) return;
+    current = idx;
+    frame.src = deck[idx].file;
+    counter.innerHTML = `${idx + 1} / ${deck.length} <span class="label">${deck[idx].label || ''}</span>`;
+    try { localStorage.setItem(storageKey, String(idx)); } catch (_) {}
+    if (location.hash !== '#' + (idx + 1)) {
+      history.replaceState(null, '', '#' + (idx + 1));
+    }
+    if (overviewOpen) updateOverviewCurrent();
+  }
+
+  function next() { show(Math.min(current + 1, deck.length - 1)); }
+  function prev() { show(Math.max(current - 1, 0)); }
+
+  function toggleOverview() {
+    if (overviewOpen) {
+      closeOverview();
+    } else {
+      openOverview();
+    }
+  }
+
+  function openOverview() {
+    overviewOpen = true;
+    overview.classList.add('active');
+    overviewGrid.innerHTML = '';
+    deck.forEach((item, idx) => {
+      const el = document.createElement('div');
+      el.className = 'overview-item' + (idx === current ? ' current' : '');
+      el.innerHTML = `<div class="overview-thumb-wrap"><iframe class="overview-thumb" src="${item.file}" loading="lazy"></iframe></div><div class="overview-label"><span>${item.label}</span><span class="num">${String(idx+1).padStart(2,'0')}</span></div>`;
+      el.addEventListener('click', () => {
+        show(idx);
+        closeOverview();
+      });
+      overviewGrid.appendChild(el);
+    });
+    // Scale iframes after they're in the DOM
+    requestAnimationFrame(() => {
+      overviewGrid.querySelectorAll('.overview-thumb-wrap').forEach(wrap => {
+        const w = wrap.offsetWidth;
+        const scale = w / 1920;
+        const iframe = wrap.querySelector('.overview-thumb');
+        if (iframe) iframe.style.transform = `scale(${scale})`;
+      });
+    });
+  }
+
+  function closeOverview() {
+    overviewOpen = false;
+    overview.classList.remove('active');
+    overviewGrid.innerHTML = '';
+  }
+
+  function updateOverviewCurrent() {
+    overviewGrid.querySelectorAll('.overview-item').forEach((el, idx) => {
+      el.classList.toggle('current', idx === current);
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    if (overviewOpen && e.key === 'Escape') { e.preventDefault(); closeOverview(); return; }
+    if (overviewOpen) return;
+    switch (e.key) {
+      case 'ArrowRight': case ' ': case 'PageDown': e.preventDefault(); next(); break;
+      case 'ArrowLeft':  case 'PageUp':              e.preventDefault(); prev(); break;
+      case 'Home':                                    e.preventDefault(); show(0); break;
+      case 'End':                                     e.preventDefault(); show(deck.length - 1); break;
+      case 'p': case 'P':                             window.print(); break;
+      case 'g': case 'G':                             e.preventDefault(); toggleOverview(); break;
+      default:
+        if (e.key >= '1' && e.key <= '9') {
+          const i = parseInt(e.key, 10) - 1;
+          if (i < deck.length) { e.preventDefault(); show(i); }
+        }
+    }
+  });
+
+  document.getElementById('navL').addEventListener('click', () => { if (!overviewOpen) prev(); });
+  document.getElementById('navR').addEventListener('click', () => { if (!overviewOpen) next(); });
+  counter.addEventListener('click', toggleOverview);
+  document.getElementById('overviewClose').addEventListener('click', closeOverview);
+  overview.addEventListener('click', (e) => { if (e.target === overview) closeOverview(); });
+
+  window.addEventListener('resize', fit);
+  window.addEventListener('hashchange', () => {
+    const m = location.hash.match(/^#(\d+)$/);
+    if (m) show(parseInt(m[1], 10) - 1);
+  });
+
+  const hashMatch = location.hash.match(/^#(\d+)$/);
+  if (hashMatch) current = Math.min(parseInt(hashMatch[1], 10) - 1, deck.length - 1);
+  else try {
+    const v = parseInt(localStorage.getItem(storageKey), 10);
+    if (!isNaN(v) && v >= 0 && v < deck.length) current = v;
+  } catch (_) {}
+  fit();
+  show(current);
+
+  window.addEventListener('beforeprint', () => {
+    printStack.innerHTML = '';
+    deck.forEach(item => {
+      const f = document.createElement('iframe');
+      f.src = item.file;
+      printStack.appendChild(f);
+    });
+    printStack.style.display = 'block';
+    document.getElementById('stage').style.display = 'none';
+  });
+  window.addEventListener('afterprint', () => {
+    printStack.innerHTML = '';
+    printStack.style.display = 'none';
+    document.getElementById('stage').style.display = '';
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>P16 · 模型×角色矩阵</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+body { background: var(--bg-paper); }
+.wrap { padding: 60px 80px 50px; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; }
+.label { font-size: 14px; color: var(--ink-light); margin-bottom: 8px; }
+.title { font-family: var(--font-display); font-size: 36px; font-weight: 700; margin-bottom: 24px; }
+.matrix { flex: 1; border-collapse: collapse; width: 100%; font-size: 14px; }
+.matrix th { padding: 10px 12px; font-weight: 600; font-size: 15px; text-align: center; border-bottom: 2px solid var(--border); }
+.matrix th.role-col { text-align: left; width: 130px; }
+.matrix td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.5; color: var(--ink); }
+.matrix td.role-cell { font-weight: 600; font-size: 15px; white-space: nowrap; }
+.matrix th.c-match { color: var(--model-match); }
+.matrix th.c-service { color: var(--model-service); }
+.matrix th.c-eval { color: var(--model-eval); }
+.matrix th.c-risk { color: var(--model-risk); }
+.muted { color: var(--ink-light); }
+.footnote { margin-top: 14px; font-size: 15px; color: var(--ink-muted); text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="label">16 / 24</div>
+  <div class="title">模型 x 角色 x 场景矩阵</div>
+  <table class="matrix">
+    <thead>
+      <tr><th class="role-col"></th><th class="c-match">供需匹配</th><th class="c-service">精准服务</th><th class="c-eval">绩效评估</th><th class="c-risk">风险预测</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="role-cell">社区工作者</td><td>志愿者匹配、诉求分拨</td><td>语音采集、活动生成、政策问答</td><td>自动日志、数据沉淀</td><td>诉求预警、超时提醒</td></tr>
+      <tr><td class="role-cell">持证社工</td><td>个案匹配、课程推荐</td><td>服务计划生成、结案报告</td><td>时长认定、能力画像</td><td>服务风险识别</td></tr>
+      <tr><td class="role-cell">志愿者</td><td>活动推荐、积分权益</td><td>导航、培训推荐</td><td>时长累计、成长路径</td><td class="muted">—</td></tr>
+      <tr><td class="role-cell">新就业群体</td><td>驿站/服务推荐</td><td>政策问答、维权指引</td><td>上报记录</td><td>情感分析、群体预警</td></tr>
+      <tr><td class="role-cell">社会组织</td><td>供需对接、社区匹配</td><td>备案辅助、诉求分析</td><td class="muted">—</td><td>组织健康评估</td></tr>
+      <tr><td class="role-cell">普通居民</td><td class="muted">—</td><td>建议辅助、进度查询</td><td>满意度分析</td><td>共性问题识别</td></tr>
+      <tr><td class="role-cell">街道/区级</td><td class="muted">—</td><td>材料审核、报告生成</td><td>数据汇总、报表</td><td>督导预警、偏差检测</td></tr>
+      <tr><td class="role-cell">市级领导</td><td>资源调度建议</td><td>审批摘要、报告生成</td><td>队伍态势、项目总览</td><td>舆情监测、趋势研判</td></tr>
+    </tbody>
+  </table>
+  <div class="footnote">每个角色至少有 2 个模型协同工作，形成「感知 → 匹配 → 服务 → 评估 → 预警」闭环</div>
+</div>
+</body>
+</html>

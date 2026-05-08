@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>P17 · 产品形态总览</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+body { background: var(--bg-paper); }
+.wrap { padding: 60px 80px; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; }
+.label { font-size: 14px; color: var(--ink-light); margin-bottom: 8px; }
+.title { font-family: var(--font-display); font-size: 36px; font-weight: 700; margin-bottom: 28px; }
+.table { width: 100%; border-collapse: collapse; }
+.table th { text-align: left; padding: 12px 16px; border-bottom: 2px solid var(--border); font-size: 14px; font-weight: 600; color: var(--ink-muted); }
+.table td { padding: 14px 16px; border-bottom: 1px solid var(--border); font-size: 16px; vertical-align: top; }
+.table td:first-child { font-weight: 700; width: 160px; }
+.table td:nth-child(2) { color: var(--accent); font-weight: 500; }
+.table td:nth-child(3) { color: var(--ink-muted); font-size: 15px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="label">17 / 24</div>
+  <div class="title">产品形态总览</div>
+  <table class="table">
+    <thead><tr><th>角色</th><th>产品形态</th><th>交互核心</th></tr></thead>
+    <tbody>
+      <tr><td>社区工作者</td><td>微信小程序工作台</td><td>语音+确认，数据自动沉淀</td></tr>
+      <tr><td>持证社工</td><td>小程序社工专区</td><td>工单驱动，专业工具辅助</td></tr>
+      <tr><td>志愿者</td><td>微信服务号推送</td><td>被动触达，一键操作</td></tr>
+      <tr><td>新就业群体</td><td>扫码 H5 / 小程序</td><td>场景嵌入，不用下载</td></tr>
+      <tr><td>社会组织</td><td>PC 端管理后台</td><td>备案+供需+党建</td></tr>
+      <tr><td>普通居民</td><td>微信小程序 / H5</td><td>一句话提建议，查进度</td></tr>
+      <tr><td>街道/区级</td><td>PC 端管理台 + 手机审批</td><td>AI 辅助审核，自动汇总</td></tr>
+      <tr><td>市级领导</td><td>PC 指挥中心 + 手机指挥屏</td><td>看板+报告+预警</td></tr>
+    </tbody>
+  </table>
+</div>
+</body>
+</html>

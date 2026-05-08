@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>P04 · 四大AI模型</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+body { background: var(--bg-paper); }
+.wrap { padding: 48px 72px 40px; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; }
+.header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 20px; }
+.num { font-size: 14px; color: var(--ink-light); }
+.title { font-family: var(--font-display); font-size: 34px; font-weight: 700; }
+.cols { display: flex; gap: 14px; flex: 1; }
+.col { flex: 1; background: var(--white); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+.col-top { padding: 16px 18px 12px; position: relative; }
+.col-top::after { content: ''; position: absolute; bottom: 0; left: 18px; right: 18px; height: 1px; background: var(--border); }
+.col-name { font-size: 20px; font-weight: 700; margin-bottom: 2px; }
+.col-body { padding: 14px 18px; flex: 1; display: flex; flex-direction: column; gap: 10px; }
+.scenario { }
+.scenario-title { font-size: 14px; font-weight: 600; margin-bottom: 2px; display: flex; align-items: center; gap: 6px; }
+.scenario-title::before { content: ''; width: 4px; height: 4px; border-radius: 50%; flex-shrink: 0; }
+.scenario-desc { font-size: 12px; color: var(--ink-muted); line-height: 1.4; padding-left: 10px; }
+.tech { font-size: 11px; color: var(--ink-light); padding: 4px 0; border-top: 1px dashed var(--border); margin-top: auto; }
+.tech-label { font-weight: 600; margin-right: 4px; }
+.kpi-bar { padding: 10px 18px; display: flex; gap: 10px; border-top: 1px solid var(--border); }
+.kpi { flex: 1; text-align: center; }
+.kpi-num { font-size: 20px; font-weight: 700; font-family: var(--font-mono); }
+.kpi-label { font-size: 11px; color: var(--ink-muted); }
+
+/* Per-model colors */
+.cm .col-name { color: var(--model-match); }
+.cm .col-top::before { content:''; position:absolute; top:0; left:0; right:0; height: 3px; background: var(--model-match); }
+.cm .scenario-title::before { background: var(--model-match); }
+.cm .kpi-num { color: var(--model-match); }
+
+.cs .col-name { color: var(--model-service); }
+.cs .col-top::before { content:''; position:absolute; top:0; left:0; right:0; height: 3px; background: var(--model-service); }
+.cs .scenario-title::before { background: var(--model-service); }
+.cs .kpi-num { color: var(--model-service); }
+
+.ce .col-name { color: var(--model-eval); }
+.ce .col-top::before { content:''; position:absolute; top:0; left:0; right:0; height: 3px; background: var(--model-eval); }
+.ce .scenario-title::before { background: var(--model-eval); }
+.ce .kpi-num { color: var(--model-eval); }
+
+.cr .col-name { color: var(--model-risk); }
+.cr .col-top::before { content:''; position:absolute; top:0; left:0; right:0; height: 3px; background: var(--model-risk); }
+.cr .scenario-title::before { background: var(--model-risk); }
+.cr .kpi-num { color: var(--model-risk); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <div class="title">四大 AI 模型</div>
+    <div class="num">04 / 24</div>
+  </div>
+  <div class="cols">
+    <!-- 供需匹配 -->
+    <div class="col cm">
+      <div class="col-top">
+        <div class="col-name">供需匹配模型</div>
+      </div>
+      <div class="col-body">
+        <div class="scenario"><div class="scenario-title">项目供需匹配</div><div class="scenario-desc">构建「区域-群体-问题」三级需求画像，生成最优绑定方案</div></div>
+        <div class="scenario"><div class="scenario-title">社工培育匹配</div><div class="scenario-desc">个人能力雷达图 + 个性化能力提升规划</div></div>
+        <div class="scenario"><div class="scenario-title">志愿服务匹配</div><div class="scenario-desc">「技能-时间-空间」三维能力模型，精准投送</div></div>
+        <div class="scenario"><div class="scenario-title">人民建议匹配</div><div class="scenario-desc">建议数据智能处置中枢，自动分拨与研判</div></div>
+        <div class="tech"><span class="tech-label">技术</span>图神经网络 (GNN) · 多维特征向量 · 供需关联图谱</div>
+      </div>
+      <div class="kpi-bar">
+        <div class="kpi"><div class="kpi-num">&ge;80%</div><div class="kpi-label">匹配准确率</div></div>
+        <div class="kpi"><div class="kpi-num">&ge;85%</div><div class="kpi-label">建议分拨准确率</div></div>
+      </div>
+    </div>
+
+    <!-- 精准服务 -->
+    <div class="col cs">
+      <div class="col-top">
+        <div class="col-name">精准服务模型</div>
+      </div>
+      <div class="col-body">
+        <div class="scenario"><div class="scenario-title">新就业群体服务</div><div class="scenario-desc">一站式线上门户 + 主动服务适配 + 7x24h 政策机器人</div></div>
+        <div class="scenario"><div class="scenario-title">行业协会商会</div><div class="scenario-desc">行业专属知识库 + 企业画像 + 产业链商机匹配</div></div>
+        <div class="scenario"><div class="scenario-title">「两新」组织党建</div><div class="scenario-desc">结构化党建知识库 + AI 数字人 + 活动方案自动生成</div></div>
+        <div style="flex:1"></div>
+        <div class="tech"><span class="tech-label">技术</span>意图识别 · 生成式 AI · RAG 检索增强</div>
+      </div>
+      <div class="kpi-bar">
+        <div class="kpi"><div class="kpi-num">&ge;90%</div><div class="kpi-label">问答准确率</div></div>
+        <div class="kpi"><div class="kpi-num">&le;1s</div><div class="kpi-label">响应时间</div></div>
+      </div>
+    </div>
+
+    <!-- 绩效评估 -->
+    <div class="col ce">
+      <div class="col-top">
+        <div class="col-name">绩效评估模型</div>
+      </div>
+      <div class="col-body">
+        <div class="scenario"><div class="scenario-title">社区工作者评估</div><div class="scenario-desc">多维度能力量化模型，人岗匹配与状态监测</div></div>
+        <div class="scenario"><div class="scenario-title">新就业群体服务评估</div><div class="scenario-desc">KPI 量化体系 + 动态监测，自动生成效能报告</div></div>
+        <div class="scenario"><div class="scenario-title">人民建议征集评估</div><div class="scenario-desc">全生命周期数据链，办理预警与可视化报告</div></div>
+        <div style="flex:1"></div>
+        <div class="tech"><span class="tech-label">技术</span>多源数据融合 · 时间序列分析 · 量化评估算法</div>
+      </div>
+      <div class="kpi-bar">
+        <div class="kpi"><div class="kpi-num">4+12</div><div class="kpi-label">评估指标维度</div></div>
+        <div class="kpi"><div class="kpi-num">100%</div><div class="kpi-label">数据留痕覆盖</div></div>
+      </div>
+    </div>
+
+    <!-- 风险预测 -->
+    <div class="col cr">
+      <div class="col-top">
+        <div class="col-name">风险预测模型</div>
+      </div>
+      <div class="col-body">
+        <div class="scenario"><div class="scenario-title">行业协会商会风险</div><div class="scenario-desc">健康发展综合评估，财务/活动/理事变动实时扫描</div></div>
+        <div class="scenario"><div class="scenario-title">舆情风险预测</div><div class="scenario-desc">情感分析 + 红橙黄三级预警 + 舆论引导策略生成</div></div>
+        <div style="flex:1"></div>
+        <div class="tech"><span class="tech-label">技术</span>多模态数据融合 · 异常检测 · 情感分析 (Sentiment)</div>
+      </div>
+      <div class="kpi-bar">
+        <div class="kpi"><div class="kpi-num">&ge;80%</div><div class="kpi-label">风险识别准确率</div></div>
+        <div class="kpi"><div class="kpi-num">&le;30s</div><div class="kpi-label">预警触达时间</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

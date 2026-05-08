@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>P07 · 民意诉求</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+body { background: var(--bg-paper); }
+.wrap { padding: 50px 70px 40px; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; }
+.num { font-size: 14px; color: var(--ink-light); margin-bottom: 4px; }
+.title { font-family: var(--font-display); font-size: 32px; font-weight: 700; margin-bottom: 18px; }
+.flow { display: flex; gap: 6px; align-items: stretch; margin-bottom: 18px; }
+.step { flex: 1; background: var(--white); border: 1px solid var(--border); border-radius: 6px; padding: 10px 8px; }
+.step-name { font-size: 12px; font-weight: 700; color: var(--accent); margin-bottom: 4px; text-align: center; }
+.step-user { font-size: 12px; font-weight: 600; color: var(--ink); margin-bottom: 3px; text-align: center; min-height: 30px; }
+.step-ai { font-size: 11px; color: var(--ink-muted); text-align: center; line-height: 1.3; }
+.step-models { display: flex; flex-wrap: wrap; gap: 2px; justify-content: center; margin-top: 4px; }
+.step-models .mt { font-size: 9px; padding: 1px 5px; border-radius: 3px; }
+.mt.m { background: rgba(46,139,109,0.1); color: var(--model-match); }
+.mt.s { background: rgba(196,122,46,0.1); color: var(--model-service); }
+.mt.e { background: rgba(91,127,165,0.1); color: var(--model-eval); }
+.mt.r { background: rgba(181,74,63,0.1); color: var(--model-risk); }
+.arrow { display: flex; align-items: center; font-size: 16px; color: var(--border); flex-shrink: 0; }
+.experience { background: var(--bg-dark); border-radius: 8px; padding: 16px 24px; margin-bottom: 16px; text-align: center; }
+.exp-text { font-size: 20px; color: var(--white); font-weight: 500; }
+.exp-text strong { color: var(--accent); }
+.new-abilities { display: flex; gap: 12px; }
+.ability { flex: 1; background: var(--white); border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; }
+.ability-title { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
+.ability-desc { font-size: 13px; color: var(--ink-muted); line-height: 1.4; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="num">07 / 24</div>
+  <div class="title">民意诉求采集与处置</div>
+  <div class="flow">
+    <div class="step"><div class="step-name">采集</div><div class="step-user">按住说话</div><div class="step-ai">语音→文本→结构化提取</div><div class="step-models"><span class="mt s">精准服务</span></div></div>
+    <div class="arrow">&#8594;</div>
+    <div class="step"><div class="step-name">分类</div><div class="step-user">—</div><div class="step-ai">自动判断诉求类型并打标签</div><div class="step-models"><span class="mt s">精准服务</span></div></div>
+    <div class="arrow">&#8594;</div>
+    <div class="step"><div class="step-name">分拨</div><div class="step-user">确认草稿</div><div class="step-ai">匹配最佳处置方</div><div class="step-models"><span class="mt m">供需匹配</span></div></div>
+    <div class="arrow">&#8594;</div>
+    <div class="step"><div class="step-name">预警</div><div class="step-user">—</div><div class="step-ai">判断紧急度和舆情风险</div><div class="step-models"><span class="mt r">风险预测</span></div></div>
+    <div class="arrow">&#8594;</div>
+    <div class="step"><div class="step-name">跟踪</div><div class="step-user">—</div><div class="step-ai">超时自动催办、进度提醒</div><div class="step-models"><span class="mt r">风险预测</span></div></div>
+    <div class="arrow">&#8594;</div>
+    <div class="step"><div class="step-name">闭环</div><div class="step-user">满意度确认</div><div class="step-ai">记录处置时长、满意度</div><div class="step-models"><span class="mt e">绩效评估</span></div></div>
+    <div class="arrow">&#8594;</div>
+    <div class="step"><div class="step-name">归档</div><div class="step-user">—</div><div class="step-ai">自动生成工作日志条目</div><div class="step-models"><span class="mt e">绩效评估</span></div></div>
+  </div>
+  <div class="experience">
+    <div class="exp-text">听到居民诉求 → 对手机说一句话 → 确认 AI 草稿 → 完成。从 <strong>20 分钟 → 30 秒</strong></div>
+  </div>
+  <div class="new-abilities">
+    <div class="ability"><div class="ability-title">语音→结构化数据</div><div class="ability-desc">原来手动填 9 个字段，现在说一句话 AI 自动提取</div></div>
+    <div class="ability"><div class="ability-title">智能分拨</div><div class="ability-desc">原来靠经验判断该找谁，现在 AI 自动匹配最佳处置方</div></div>
+    <div class="ability"><div class="ability-title">超时预警</div><div class="ability-desc">原来月底报表才发现超时，现在实时监测+自动催办</div></div>
+    <div class="ability"><div class="ability-title">零填报归档</div><div class="ability-desc">原来晚上重新录入，现在数据在操作过程中自然沉淀</div></div>
+  </div>
+</div>
+</body>
+</html>

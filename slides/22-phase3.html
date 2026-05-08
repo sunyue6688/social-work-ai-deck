@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>P22 · P2 第三阶段</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+body { background: var(--bg-paper); }
+.wrap { padding: 60px 80px; height: 100%; box-sizing: border-box; display: flex; flex-direction: column; }
+.label { font-size: 14px; color: var(--ink-light); margin-bottom: 6px; }
+.title { font-family: var(--font-display); font-size: 34px; font-weight: 700; margin-bottom: 4px; }
+.subtitle { font-size: 18px; color: var(--ink-muted); margin-bottom: 24px; }
+.cols { display: flex; gap: 28px; flex: 1; }
+.col { flex: 1; background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 24px; display: flex; flex-direction: column; }
+.col-title { font-size: 20px; font-weight: 700; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.flow-step { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+.step-label { font-size: 13px; font-weight: 700; color: var(--accent); flex-shrink: 0; min-width: 60px; }
+.step-text { font-size: 14px; color: var(--ink); line-height: 1.4; }
+.model-row { display: flex; flex-wrap: wrap; gap: 4px; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border); }
+.roadmap { margin-top: 16px; background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 14px 20px; }
+.roadmap-title { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+.roadmap-items { display: flex; gap: 32px; }
+.roadmap-item { font-size: 13px; color: var(--ink-muted); }
+.roadmap-item b { color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="label">22 / 24</div>
+  <div class="title">P2 · 第三阶段：延伸到更多角色</div>
+  <div class="subtitle">前提：社区工作者已习惯用系统，数据流已跑通</div>
+  <div class="cols">
+    <div class="col">
+      <div class="col-title">新就业群体暖心驿站</div>
+      <div class="flow-step"><span class="step-label">登记</span><span class="step-text">驿站扫码 → 身份识别 → 服务推荐</span></div>
+      <div class="flow-step"><span class="step-label">诉求</span><span class="step-text">骑手一句话上报诉求 → 自动分类处置</span></div>
+      <div class="flow-step"><span class="step-label">监测</span><span class="step-text">分析群体整体情感趋势，识别潜在风险</span></div>
+      <div class="model-row">
+        <span class="model-tag match">供需匹配</span><span class="model-tag service">精准服务</span><span class="model-tag risk">风险预测</span>
+      </div>
+    </div>
+    <div class="col">
+      <div class="col-title">民情舆情智能研判</div>
+      <div class="flow-step"><span class="step-label">监测</span><span class="step-text">7x24 小时舆情自动监测</span></div>
+      <div class="flow-step"><span class="step-label">预警</span><span class="step-text">红橙黄三级预警，实时推送</span></div>
+      <div class="flow-step"><span class="step-label">研判</span><span class="step-text">趋势分析、自动生成研判报告</span></div>
+      <div class="model-row">
+        <span class="model-tag risk">风险预测</span><span class="model-tag eval">绩效评估</span>
+      </div>
+    </div>
+  </div>
+  <div class="roadmap">
+    <div class="roadmap-title">后续阶段路线图</div>
+    <div class="roadmap-items">
+      <span class="roadmap-item"><b>第四阶段</b> 持证社工个案管理</span>
+      <span class="roadmap-item"><b>第五阶段</b> 社会组织供需对接</span>
+      <span class="roadmap-item"><b>第六阶段</b> 普通居民参与</span>
+      <span class="roadmap-item"><b>第七阶段</b> 绩效+风险完整版</span>
+    </div>
+  </div>
+</div>
+</body>
+</html>
